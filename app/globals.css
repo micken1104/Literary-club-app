@@ -842,3 +842,43 @@ html.chrome button {
   text-transform: none;
   font-weight: 500;
 }
+
+/* 組版リーダーの読み込み中インジケータ */
+@keyframes reader-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* 組版リーダー：テーマごとの全体装飾（library の影・角丸、chrome の枠線・書体）を打ち消す。
+   テーマ側のセレクタ（html.library button:not(:disabled) など）の詳細度が高いため !important を使う。 */
+.novel-reader button,
+.novel-reader button:hover,
+.novel-reader button:active {
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.novel-reader,
+.novel-reader *,
+.novel-reader *::before,
+.novel-reader *::after {
+  border-radius: 0 !important;
+}
+.novel-reader input {
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.novel-reader h1 {
+  color: #f5f5f5 !important;
+}
+.novel-reader .rounded-full {
+  border-radius: 9999px !important;
+}
+.novel-reader,
+.novel-reader button,
+.novel-reader h1 {
+  font-family: 'Noto Sans JP', sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+}
