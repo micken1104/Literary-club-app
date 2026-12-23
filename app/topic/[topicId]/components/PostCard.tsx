@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import type { Post } from "@/app/types/post";
 import { tv } from "tailwind-variants";
 import { formatDateTime } from "@/app/lib/formatUtils";
@@ -169,12 +171,23 @@ export function PostCard({
             {variant === "topic" && post.isTopicPost === 1 ? (
               <p className="text-gray-700 chrome:text-green-100 mb-4 whitespace-pre-wrap font-semibold">{post.body}</p>
             ) : (
-              <VerticalTextDisplay
-                body={post.body}
-                className="mb-4 overflow-x-auto border-3 border-black chrome:border-green-700 rounded-xl p-4 bg-cyan-50 chrome:bg-gray-950 relative group"
-                textClassName="text-black chrome:text-green-200 whitespace-pre-wrap font-semibold"
-                hintClassName="hidden group-hover:flex absolute top-2 left-2 bg-cyan-600 chrome:bg-green-600 text-white chrome:text-black text-xs px-3 py-2 rounded-lg font-black uppercase pointer-events-none z-10 border-2 border-black chrome:border-green-500"
-              />
+              <>
+                <VerticalTextDisplay
+                  body={post.body}
+                  className="mb-2 overflow-x-auto border-3 border-black chrome:border-green-700 rounded-xl p-4 bg-cyan-50 chrome:bg-gray-950 relative group"
+                  textClassName="text-black chrome:text-green-200 whitespace-pre-wrap font-semibold"
+                  hintClassName="hidden group-hover:flex absolute top-2 left-2 bg-cyan-600 chrome:bg-green-600 text-white chrome:text-black text-xs px-3 py-2 rounded-lg font-black uppercase pointer-events-none z-10 border-2 border-black chrome:border-green-500"
+                />
+                <div className="mb-4 flex justify-end">
+                  <Link
+                    href={`/read/${post.id}?from=post`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold rounded-lg border-2 border-black bg-white text-black hover:bg-cyan-50 chrome:border-green-600 chrome:bg-black chrome:text-green-300 chrome:hover:bg-green-950 library:border-[#3F3427]/30 library:bg-library-bg library:text-[#3F3427]"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    組版で読む
+                  </Link>
+                </div>
+              </>
             )}
 
             <div className="flex items-center justify-between text-sm font-bold mb-4">

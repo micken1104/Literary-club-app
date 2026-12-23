@@ -41,3 +41,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# minitype assets (copied from node_modules by scripts/copy-minitype-assets.mjs)
+/public/fonts/minitype/
+/public/vendor/minitype/
